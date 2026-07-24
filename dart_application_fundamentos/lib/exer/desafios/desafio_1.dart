@@ -19,4 +19,19 @@ void main() {
   //1 - Apresente os pacientes com mais de 20 anos e print o nome deles
   //2 - Apresente quantos pacientes existem para cada profissao
   //3 - Apresente a quantidade de pacientes que moram em SP
+  final dados_oficiais =
+      pacientes.where((pacientes) {
+        //Com esse vc separa os dados
+        final dado = pacientes.split("|");
+        print(dado);
+
+        final nome = dado[0];
+        final idade = int.parse(dado[1]);
+        final profissao = dado[2];
+        final estado = dado[3];
+
+        return estado == "SP" && idade > 30;
+      }).toList();
+
+  print(dados_oficiais);
 }
